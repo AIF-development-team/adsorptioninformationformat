@@ -748,6 +748,10 @@ save_adsorptive_component.index
     _type.source                 Assigned
     _type.container              Single
     _type.contents               Integer
+    _description.common
+;
+    Required field within each row of this loop.
+;
 save_
 
 save_adsorptive_component.name
@@ -766,6 +770,10 @@ save_adsorptive_component.name
     _type.source                 Recorded
     _type.container              Single
     _type.contents               Text
+    _description.common
+;
+    Required field within each row of this loop.
+;
 save_
 
 save_adsorptive_component.info

@@ -21,12 +21,11 @@
     "linkml": "https://w3id.org/linkml/",
     "schema": "http://schema.org/"
   },
-  "x-linkml-imports": ["linkml:types"],
+  "x-linkml-imports": [
+    "linkml:types"
+  ],
   "x-linkml-default-range": "string",
- 
-
   "definitions": {
-
     "audit": {
       "$comment": "Audit: Version and format tracking. Required for every AIF file.",
       "x-schema-star-definition-id": "audit",
@@ -58,7 +57,6 @@
         }
       }
     },
-
     "experimental": {
       "$comment": "Experimental: Conditions, methods, and operator details for the adsorption experiment. These are scalar (single-value) metadata fields that describe the overall experiment.",
       "x-schema-star-definition-id": "exptl",
@@ -86,7 +84,14 @@
           "type": "string",
           "description": "Experimental technique used to measure the amount adsorbed",
           "x-schema-star-type-purpose": "State",
-          "enum": ["volumetric", "gravimetric", "chromatographic", "simulation", "other", "unspecified"],
+          "enum": [
+            "volumetric",
+            "gravimetric",
+            "chromatographic",
+            "simulation",
+            "other",
+            "unspecified"
+          ],
           "x-enum-name": "ExperimentalMethod",
           "x-enum-description": "Method used to determine amount adsorbed.",
           "x-enum-descriptions": {
@@ -100,7 +105,11 @@
         "_exptl_isotherm_type": {
           "type": "string",
           "description": "Classification of the reported adsorbed amount",
-          "enum": ["absolute", "excess", "net"],
+          "enum": [
+            "absolute",
+            "excess",
+            "net"
+          ],
           "x-enum-name": "IsothermType",
           "x-enum-description": "Type of adsorption isotherm.",
           "x-enum-descriptions": {
@@ -111,7 +120,6 @@
         }
       }
     },
-
     "adsorbent": {
       "$comment": "Adsorbent / Sample: Identification, physical properties, and degassing conditions for the adsorbent material.",
       "x-schema-star-definition-id": "adsnt",
@@ -187,7 +195,6 @@
         }
       }
     },
-
     "adsorptive": {
       "$comment": "Adsorptive: Physical and chemical identifiers and properties of a single-component adsorptive.",
       "x-schema-star-definition-id": "adsorptive",
@@ -226,50 +233,56 @@
         }
       }
     },
-
     "adsorptive_component": {
       "$comment": "Adsorptive Component: One row per component of a multicomponent adsorptive mixture. Sub-loop of Adsorptive, keyed by _adsorptive_component_index.",
       "x-schema-star-definition-id": "adsorptive_component",
       "x-schema-star-definition-class": "Loop",
       "x-schema-star-category-key": "_adsorptive_component_index",
-      "type": "object",
-      "properties": {
-        "_adsorptive_component_index": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Index for an adsorptive component in a mixture. Required field for mixtures.",
-          "x-schema-star-type-purpose": "Key",
-          "x-schema-star-type-source": "Assigned"
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "_adsorptive_component_index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Index for an adsorptive component in a mixture. Required field for mixtures.",
+            "x-schema-star-type-purpose": "Key",
+            "x-schema-star-type-source": "Assigned"
+          },
+          "_adsorptive_component_name": {
+            "type": "string",
+            "description": "The common or IUPAC name of an adsorptive component in a mixture, e.g. Nitrogen, CO2, Water"
+          },
+          "_adsorptive_component_info": {
+            "type": "string",
+            "description": "Alternative or secondary name for an adsorptive component in a mixture, e.g. chemical formula or abbreviation",
+            "x-schema-star-type-purpose": "Describe"
+          },
+          "_adsorptive_component_inchi": {
+            "type": "string",
+            "description": "IUPAC InChI identifier of an adsorptive component in a mixture"
+          },
+          "_adsorptive_component_cas": {
+            "type": "string",
+            "description": "CAS Registry Number of an adsorptive component in a mixture",
+            "x-schema-star-type-source": "Assigned"
+          },
+          "_adsorptive_component_smiles": {
+            "type": "string",
+            "description": "Canonical SMILES string of an adsorptive component in a mixture"
+          },
+          "_adsorptive_component_formula": {
+            "type": "string",
+            "description": "Chemical formula of an adsorptive component in a mixture"
+          }
         },
-        "_adsorptive_component_name": {
-          "type": "string",
-          "description": "The common or IUPAC name of an adsorptive component in a mixture, e.g. Nitrogen, CO2, Water"
-        },
-        "_adsorptive_component_info": {
-          "type": "string",
-          "description": "Alternative or secondary name for an adsorptive component in a mixture, e.g. chemical formula or abbreviation",
-          "x-schema-star-type-purpose": "Describe"
-        },
-        "_adsorptive_component_inchi": {
-          "type": "string",
-          "description": "IUPAC InChI identifier of an adsorptive component in a mixture"
-        },
-        "_adsorptive_component_cas": {
-          "type": "string",
-          "description": "CAS Registry Number of an adsorptive component in a mixture",
-          "x-schema-star-type-source": "Assigned"
-        },
-        "_adsorptive_component_smiles": {
-          "type": "string",
-          "description": "Canonical SMILES string of an adsorptive component in a mixture"
-        },
-        "_adsorptive_component_formula": {
-          "type": "string",
-          "description": "Chemical formula of an adsorptive component in a mixture"
-        }
+        "required": [
+          "_adsorptive_component_index",
+          "_adsorptive_component_name"
+        ]
       }
     },
-
     "simulation": {
       "$comment": "Simulation: Computational method details for simulated isotherms (e.g. GCMC, MD). Only relevant when the data originates from molecular simulation rather than experiment. Requires _exptl_method = simulation.",
       "x-schema-star-definition-id": "simltn",
@@ -312,7 +325,6 @@
         }
       }
     },
-
     "digitization": {
       "$comment": "Digitization: Metadata relevant when file data were extracted/reconstructed from a static image of a published figure or table, rather than recorded directly from an instrument or simulation output. Presence of any field in this section implies the data were digitized; the underlying experimental or simulation method is still recorded via _exptl_method regardless.",
       "x-schema-star-definition-id": "digitization",
@@ -331,7 +343,11 @@
         "_digitization_method": {
           "type": "string",
           "description": "The decision making method in validating the data: solely by a human (human), with ML/AI assistance or AI with human review (AI-aided), or fully automated via ML/AI without human intervention (AI-automated).",
-          "enum": ["human", "AI-aided", "AI-automated"],
+          "enum": [
+            "human",
+            "AI-aided",
+            "AI-automated"
+          ],
           "x-enum-name": "DigitizationMethod",
           "x-enum-description": "Method of data extraction from a source figure.",
           "x-enum-descriptions": {
@@ -351,7 +367,6 @@
         }
       }
     },
-
     "citation": {
       "$comment": "Citation: Bibliographic reference for the source publication or dataset.",
       "x-schema-star-definition-id": "citation",
@@ -381,7 +396,6 @@
         }
       }
     },
-
     "units": {
       "$comment": "Units: Measurement unit definitions for all numerical quantities. These scalar fields declare the units used throughout the file so that data columns can be interpreted correctly. The units are recommended to follow the QUDT ontology (http://qudt.org/) or other standard ontologies.",
       "x-schema-star-definition-id": "_units",
@@ -439,7 +453,6 @@
         }
       }
     },
-
     "adsorption_data": {
       "$comment": "Adsorption Data: Loop columns for the adsorption branch of the isotherm. These fields appear inside a STAR loop_ construct, with one row per equilibrium point.",
       "x-schema-star-definition-id": "_adsorp",
@@ -617,7 +630,6 @@
         }
       }
     },
-
     "desorption_data": {
       "$comment": "Desorption Data: Loop columns for the desorption branch of the isotherm. Mirrors the adsorption data section for the reverse process.",
       "x-schema-star-definition-id": "desorp",
@@ -790,35 +802,81 @@
       }
     }
   },
-
   "properties": {
     "adsorptive_component": {
       "description": "Rows describing each component of a multicomponent adsorptive mixture (sub-loop of _adsorptive_*). See definitions.adsorptive_component.",
       "$ref": "#/definitions/adsorptive_component"
     }
   },
-
   "allOf": [
-    { "$ref": "#/definitions/audit" },
-    { "$ref": "#/definitions/experimental" },
-    { "$ref": "#/definitions/adsorbent" },
-    { "$ref": "#/definitions/adsorptive" },
-    { "$ref": "#/definitions/simulation" },
-    { "$ref": "#/definitions/digitization" },
-    { "$ref": "#/definitions/citation" },
-    { "$ref": "#/definitions/units" },
-    { "$ref": "#/definitions/adsorption_data" },
-    { "$ref": "#/definitions/desorption_data" },
+    {
+      "$ref": "#/definitions/audit"
+    },
+    {
+      "$ref": "#/definitions/experimental"
+    },
+    {
+      "$ref": "#/definitions/adsorbent"
+    },
+    {
+      "$ref": "#/definitions/adsorptive"
+    },
+    {
+      "$ref": "#/definitions/simulation"
+    },
+    {
+      "$ref": "#/definitions/digitization"
+    },
+    {
+      "$ref": "#/definitions/citation"
+    },
+    {
+      "$ref": "#/definitions/units"
+    },
+    {
+      "$ref": "#/definitions/adsorption_data"
+    },
+    {
+      "$ref": "#/definitions/desorption_data"
+    },
     {
       "if": {
         "anyOf": [
-          { "required": ["_simltn_code"] },
-          { "required": ["_simltn_forcefield_adsorbent"] },
-          { "required": ["_simltn_forcefield_adsorptive"] },
-          { "required": ["_simltn_input_files"] },
-          { "required": ["_simltn_lot"] },
-          { "required": ["_simltn_sampling"] },
-          { "required": ["_simltn_size"] }
+          {
+            "required": [
+              "_simltn_code"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_forcefield_adsorbent"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_forcefield_adsorptive"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_input_files"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_lot"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_sampling"
+            ]
+          },
+          {
+            "required": [
+              "_simltn_size"
+            ]
+          }
         ]
       },
       "then": {
@@ -833,63 +891,122 @@
       "if": {
         "properties": {
           "_digitization_method": {
-            "enum": ["AI-aided", "AI-automated"]
+            "enum": [
+              "AI-aided",
+              "AI-automated"
+            ]
           }
         },
-        "required": ["_digitization_method"]
+        "required": [
+          "_digitization_method"
+        ]
       },
       "then": {
-        "required": ["_digitization_software"]
+        "required": [
+          "_digitization_software"
+        ]
       }
     },
     {
       "if": {
         "anyOf": [
-          { "required": ["_digitization_author"] },
-          { "required": ["_digitization_date"] },
-          { "required": ["_digitization_method"] },
-          { "required": ["_digitization_software"] },
-          { "required": ["_digitization_notes"] }
+          {
+            "required": [
+              "_digitization_author"
+            ]
+          },
+          {
+            "required": [
+              "_digitization_date"
+            ]
+          },
+          {
+            "required": [
+              "_digitization_method"
+            ]
+          },
+          {
+            "required": [
+              "_digitization_software"
+            ]
+          },
+          {
+            "required": [
+              "_digitization_notes"
+            ]
+          }
         ]
       },
       "then": {
-        "required": ["_citation_figure"],
+        "required": [
+          "_citation_figure"
+        ],
         "anyOf": [
-          { "required": ["_citation_doi"] },
-          { "required": ["_citation_source"] },
-          { "required": ["_citation_url"] }
+          {
+            "required": [
+              "_citation_doi"
+            ]
+          },
+          {
+            "required": [
+              "_citation_source"
+            ]
+          },
+          {
+            "required": [
+              "_citation_url"
+            ]
+          }
         ]
       }
     },
     {
       "if": {
         "properties": {
-          "_units_composition_type": { "const": "concentration" }
+          "_units_composition_type": {
+            "const": "concentration"
+          }
         },
-        "required": ["_units_composition_type"]
+        "required": [
+          "_units_composition_type"
+        ]
       },
       "then": {
-        "required": ["_units_concentration"]
+        "required": [
+          "_units_concentration"
+        ]
       }
     },
     {
       "anyOf": [
-        { "required": ["_adsorptive_name"] },
+        {
+          "required": [
+            "_adsorptive_name"
+          ]
+        },
         {
           "properties": {
-            "adsorptive_component": { "type": "array", "minItems": 1 }
+            "adsorptive_component": {
+              "type": "array",
+              "minItems": 2
+            }
           },
-          "required": ["adsorptive_component"]
+          "required": [
+            "adsorptive_component"
+          ]
         }
       ]
     },
     {
       "anyOf": [
-        { "required": ["_exptl_temperature"] }
+        {
+          "required": [
+            "_exptl_temperature"
+          ]
+        }
       ]
     }
   ],
-
   "patternProperties": {
     ".*_uncertainty$": {
       "$comment": "Any data name ending in '_uncertainty' is treated as the uncertainty (error bar) for the corresponding base field.",
@@ -902,119 +1019,455 @@
       "description": "Standard uncertainty associated with the corresponding data name, in the same units. For the meaning of 'standard uncertainty', see the International vocabulary of metrology – Basic and general concepts and associated terms (VIM) - https://doi.org/10.59161/JCGM200-2012."
     }
   },
-
   "required": [
     "_audit_aif_version",
     "_adsnt_material_name",
     "_exptl_method"
   ],
-
   "dependentRequired": {
-    "_adsnt_composition": ["_adsnt_material_name"],
-    "_adsnt_degas_summary": ["_adsnt_material_name"],
-    "_adsnt_degas_temperature": ["_adsnt_material_name", "_units_temperature"],
-    "_adsnt_degas_time": ["_adsnt_material_name", "_units_time"],
-    "_adsnt_hashkey": ["_adsnt_material_name"],
-    "_adsnt_info": ["_adsnt_material_name"],
-    "_adsnt_molar_mass": ["_adsnt_material_name", "_units_molar_mass"],
-    "_adsnt_sample_density": ["_adsnt_material_name", "_units_density"],
-    "_adsnt_sample_mass": ["_adsnt_material_name", "_units_mass"],
-    "_adsnt_structure_csd_refcode": ["_adsnt_material_name"],
-    "_adsnt_structure_smiles": ["_adsnt_material_name"],
-    "_adsnt_structure_topology": ["_adsnt_material_name"],
-    "_adsnt_synthesis": ["_adsnt_material_name"],
-    "_adsorp_enthalpy_differential": ["_units_enthalpy"],
-    "_adsorp_enthalpy_integral": ["_units_enthalpy"],
-    "_adsorp_amount": ["_units_sorbed_amount"],
-    "_adsorp_amount_excess": ["_units_sorbed_amount", "_adsorp_amount"],
-    "_adsorp_amount_absolute": ["_units_sorbed_amount", "_adsorp_amount"],
-    "_adsorp_amount_net": ["_units_sorbed_amount", "_adsorp_amount"],
-    "_adsorp_fugacity": ["_units_pressure"],
-    "_adsorp_p0": ["_units_pressure"],
-    "_adsorp_pressure": ["_units_pressure"],
-    "_adsorp_fugacity_component_1": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_2": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_3": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_4": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_5": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_6": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_7": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_8": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_9": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_fugacity_component_10": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_1": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_2": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_3": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_4": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_5": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_6": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_7": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_8": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_9": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_composition_component_10": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_1": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_2": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_3": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_4": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_5": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_6": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_7": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_8": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_9": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorp_amount_component_10": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_adsorptive_cas": ["_adsorptive_name"],
-    "_adsorptive_formula": ["_adsorptive_name"],
-    "_adsorptive_inchi": ["_adsorptive_name"],
-    "_adsorptive_info": ["_adsorptive_name"],
-    "_adsorptive_smiles": ["_adsorptive_name"],
-    "_desorp_enthalpy_differential": ["_units_enthalpy"],
-    "_desorp_enthalpy_integral": ["_units_enthalpy"],
-    "_desorp_amount": ["_units_sorbed_amount"],
-    "_desorp_amount_excess": ["_units_sorbed_amount", "_desorp_amount"],
-    "_desorp_amount_absolute": ["_units_sorbed_amount", "_desorp_amount"],
-    "_desorp_amount_net": ["_units_sorbed_amount", "_desorp_amount"],
-    "_desorp_fugacity": ["_units_pressure"],
-    "_desorp_p0": ["_units_pressure"],
-    "_desorp_pressure": ["_units_pressure"],
-    "_desorp_fugacity_component_1": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_2": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_3": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_4": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_5": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_6": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_7": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_8": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_9": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_fugacity_component_10": ["_units_pressure", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_1": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_2": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_3": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_4": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_5": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_6": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_7": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_8": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_9": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_composition_component_10": ["_units_composition_type", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_1": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_2": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_3": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_4": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_5": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_6": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_7": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_8": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_9": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_desorp_amount_component_10": ["_units_sorbed_amount", "_adsorptive_component_name", "_adsorptive_component_index"],
-    "_exptl_temperature": ["_units_temperature"],
-    "_simltn_code": ["_exptl_method"],
-    "_simltn_forcefield_adsorbent": ["_exptl_method"],
-    "_simltn_forcefield_adsorptive": ["_exptl_method"],
-    "_simltn_input_files": ["_exptl_method"],
-    "_simltn_lot": ["_exptl_method"],
-    "_simltn_sampling": ["_exptl_method"],
-    "_simltn_size": ["_exptl_method"]
+    "_adsnt_composition": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_degas_summary": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_degas_temperature": [
+      "_adsnt_material_name",
+      "_units_temperature"
+    ],
+    "_adsnt_degas_time": [
+      "_adsnt_material_name",
+      "_units_time"
+    ],
+    "_adsnt_hashkey": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_info": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_molar_mass": [
+      "_adsnt_material_name",
+      "_units_molar_mass"
+    ],
+    "_adsnt_sample_density": [
+      "_adsnt_material_name",
+      "_units_density"
+    ],
+    "_adsnt_sample_mass": [
+      "_adsnt_material_name",
+      "_units_mass"
+    ],
+    "_adsnt_structure_csd_refcode": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_structure_smiles": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_structure_topology": [
+      "_adsnt_material_name"
+    ],
+    "_adsnt_synthesis": [
+      "_adsnt_material_name"
+    ],
+    "_adsorp_enthalpy_differential": [
+      "_units_enthalpy"
+    ],
+    "_adsorp_enthalpy_integral": [
+      "_units_enthalpy"
+    ],
+    "_adsorp_amount": [
+      "_units_sorbed_amount"
+    ],
+    "_adsorp_amount_excess": [
+      "_units_sorbed_amount",
+      "_adsorp_amount"
+    ],
+    "_adsorp_amount_absolute": [
+      "_units_sorbed_amount",
+      "_adsorp_amount"
+    ],
+    "_adsorp_amount_net": [
+      "_units_sorbed_amount",
+      "_adsorp_amount"
+    ],
+    "_adsorp_fugacity": [
+      "_units_pressure"
+    ],
+    "_adsorp_p0": [
+      "_units_pressure"
+    ],
+    "_adsorp_pressure": [
+      "_units_pressure"
+    ],
+    "_adsorp_fugacity_component_1": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_2": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_3": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_4": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_5": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_6": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_7": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_8": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_9": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_fugacity_component_10": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_1": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_2": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_3": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_4": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_5": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_6": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_7": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_8": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_9": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_composition_component_10": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_1": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_2": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_3": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_4": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_5": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_6": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_7": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_8": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_9": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorp_amount_component_10": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_adsorptive_cas": [
+      "_adsorptive_name"
+    ],
+    "_adsorptive_formula": [
+      "_adsorptive_name"
+    ],
+    "_adsorptive_inchi": [
+      "_adsorptive_name"
+    ],
+    "_adsorptive_info": [
+      "_adsorptive_name"
+    ],
+    "_adsorptive_smiles": [
+      "_adsorptive_name"
+    ],
+    "_desorp_enthalpy_differential": [
+      "_units_enthalpy"
+    ],
+    "_desorp_enthalpy_integral": [
+      "_units_enthalpy"
+    ],
+    "_desorp_amount": [
+      "_units_sorbed_amount"
+    ],
+    "_desorp_amount_excess": [
+      "_units_sorbed_amount",
+      "_desorp_amount"
+    ],
+    "_desorp_amount_absolute": [
+      "_units_sorbed_amount",
+      "_desorp_amount"
+    ],
+    "_desorp_amount_net": [
+      "_units_sorbed_amount",
+      "_desorp_amount"
+    ],
+    "_desorp_fugacity": [
+      "_units_pressure"
+    ],
+    "_desorp_p0": [
+      "_units_pressure"
+    ],
+    "_desorp_pressure": [
+      "_units_pressure"
+    ],
+    "_desorp_fugacity_component_1": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_2": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_3": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_4": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_5": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_6": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_7": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_8": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_9": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_fugacity_component_10": [
+      "_units_pressure",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_1": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_2": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_3": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_4": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_5": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_6": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_7": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_8": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_9": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_composition_component_10": [
+      "_units_composition_type",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_1": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_2": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_3": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_4": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_5": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_6": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_7": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_8": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_9": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_desorp_amount_component_10": [
+      "_units_sorbed_amount",
+      "_adsorptive_component_name",
+      "_adsorptive_component_index"
+    ],
+    "_exptl_temperature": [
+      "_units_temperature"
+    ],
+    "_simltn_code": [
+      "_exptl_method"
+    ],
+    "_simltn_forcefield_adsorbent": [
+      "_exptl_method"
+    ],
+    "_simltn_forcefield_adsorptive": [
+      "_exptl_method"
+    ],
+    "_simltn_input_files": [
+      "_exptl_method"
+    ],
+    "_simltn_lot": [
+      "_exptl_method"
+    ],
+    "_simltn_sampling": [
+      "_exptl_method"
+    ],
+    "_simltn_size": [
+      "_exptl_method"
+    ]
   },
-
   "additionalProperties": true
 }
