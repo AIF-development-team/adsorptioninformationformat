@@ -457,8 +457,7 @@ save_adsnt.molar_mass
     _definition.update           2026-03-09
     _description.text
 ;
-    Molar mass of the adsorbent formula unit (see
-    _units_molecular_weight)
+    Molar mass of the adsorbent formula unit (see _units_molar_mass)
 ;
     _name.category_id            ADSNT
     _name.object_id              molar_mass
@@ -466,7 +465,7 @@ save_adsnt.molar_mass
     _type.source                 Recorded
     _type.container              Single
     _type.contents               Real
-    _units.code                  'see _units_molecular_weight'
+    _units.code                  'see _units_molar_mass'
 save_
 
 save_adsnt.synthesis
@@ -1388,14 +1387,14 @@ save_units.time
     _type.contents               Text
 save_
 
-save_units.molecular_weight
-    _definition.id               'units.molecular_weight'
+save_units.molar_mass
+    _definition.id               'units.molar_mass'
     _definition.scope            Item
     _definition.class            Datum
     _definition.update           2026-03-09
     _description.text            'Unit of molecular weight values in this file, e.g. g/mol'
     _name.category_id            UNITS
-    _name.object_id              molecular_weight
+    _name.object_id              molar_mass
     _type.purpose                Encode
     _type.source                 Assigned
     _type.container              Single

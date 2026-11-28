@@ -157,7 +157,7 @@
         },
         "_adsnt_molar_mass": {
           "type": "number",
-          "description": "Molar mass of the adsorbent formula unit (see _units_molecular_weight)"
+          "description": "Molar mass of the adsorbent formula unit (see _units_molar_mass)"
         },
         "_adsnt_synthesis": {
           "type": "string",
@@ -417,7 +417,7 @@
           "description": "Unit of time for all time values in this file, e.g. s, min, hours",
           "x-schema-star-type-source": "Assigned"
         },
-        "_units_molecular_weight": {
+        "_units_molar_mass": {
           "type": "string",
           "description": "Unit of molecular weight values in this file, e.g. g/mol",
           "x-schema-star-type-source": "Assigned"
@@ -916,7 +916,7 @@
     "_adsnt_degas_time": ["_adsnt_material_name", "_units_time"],
     "_adsnt_hashkey": ["_adsnt_material_name"],
     "_adsnt_info": ["_adsnt_material_name"],
-    "_adsnt_molar_mass": ["_adsnt_material_name", "_units_molecular_weight"],
+    "_adsnt_molar_mass": ["_adsnt_material_name", "_units_molar_mass"],
     "_adsnt_sample_density": ["_adsnt_material_name", "_units_density"],
     "_adsnt_sample_mass": ["_adsnt_material_name", "_units_mass"],
     "_adsnt_structure_csd_refcode": ["_adsnt_material_name"],
