@@ -156,7 +156,7 @@ slots:
 
   adsnt_molar_mass:
     aliases: ["_adsnt_molar_mass"]
-    description: Molar mass of the adsorbent formula unit (see _units_molecular_weight)
+    description: Molar mass of the adsorbent formula unit (see _units_molar_mass)
     range: float
 
   adsnt_synthesis:
@@ -356,8 +356,8 @@ slots:
     aliases: ["_units_time"]
     description: "Unit of time for all time values in this file, e.g. s, min, hours"
 
-  units_molecular_weight:
-    aliases: ["_units_molecular_weight"]
+  units_molar_mass:
+    aliases: ["_units_molar_mass"]
     description: "Unit of molecular weight values in this file, e.g. g/mol"
 
   units_enthalpy:
@@ -965,7 +965,7 @@ classes:
       - units_sorbed_amount
       - units_density
       - units_time
-      - units_molecular_weight
+      - units_molar_mass
       - units_enthalpy
       - units_composition_type
       - units_concentration
