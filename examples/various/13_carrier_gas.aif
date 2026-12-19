@@ -1,0 +1,46 @@
+# CO2 adsorption measured chromatographically with helium as carrier gas
+# The isotherm loadings are derived from chromatographic retention data.
+# Helium is included as a non-adsorbing mixture component; AIF has no separate carrier-gas role field.
+
+data_co2_helium_carrier
+
+    _audit_aif_version                "__AIF_VERSION__"
+
+    _exptl_operator                   "Alex Morgan"
+    _exptl_date                       2025-03-12T10:30:00Z
+    _exptl_temperature                298.15
+    _exptl_method                     "chromatographic"
+    _exptl_instrument                 "MixSorb L"
+    _exptl_isotherm_type              "excess"
+
+    _adsnt_material_name              "Activated Carbon"
+    _adsnt_sample_name                "AC-CHROM-01"
+    _adsnt_sample_mass                3.254
+
+    loop_
+        _adsorptive_component_index
+        _adsorptive_component_name
+        _adsorptive_component_cas
+        1  "CO2"      "124-38-9"
+        2  "Helium"   "7440-59-7"
+
+    _units_temperature                "K"
+    _units_pressure                   "bar"
+    _units_mass                       "g"
+    _units_sorbed_amount              "mmol/g"
+    _units_composition_type           "mole_fraction"
+
+    loop_
+        _adsorp_index
+        _adsorp_pressure
+        _adsorp_composition_component_1
+        _adsorp_composition_component_2
+        _adsorp_amount_component_1
+        _adsorp_amount_component_2
+        1  1.0  0.005  0.995  0.12  0.00
+        2  1.0  0.010  0.990  0.24  0.00
+        3  1.0  0.020  0.980  0.46  0.00
+        4  1.0  0.040  0.960  0.85  0.00
+        5  1.0  0.060  0.940  1.21  0.00
+        6  1.0  0.080  0.920  1.54  0.00
+        7  1.0  0.100  0.900  1.83  0.00

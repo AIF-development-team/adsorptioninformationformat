@@ -1,6 +1,6 @@
 # Cycling AIF: To demonstrate multiple adsorption cycles in a single AIF file
 # NOTE: the _adsorp_cycle_index column in each loop is not strictly necessary
-#  because the STAR block contains metadata declaring the cycle index
+#       because the STAR block contains metadata declaring the cycle index
 # NOTE 2: Contains a near-minimal set of AIF key-value pairs
 
 data_cycling_aif_cycle1

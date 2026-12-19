@@ -8,7 +8,7 @@ data_water_vapor_silica
     _exptl_date                       2024-04-22T11:15:00Z
     _exptl_temperature                298.15
     _exptl_method                     "gravimetric"
-    _exptl_instrument                 "DVS-Resolution"
+    _exptl_instrument                 "DVS-Vacuum"
     _exptl_isotherm_type              "absolute"
 
     _adsnt_material_name              "Silica-Gel-Type-A"
